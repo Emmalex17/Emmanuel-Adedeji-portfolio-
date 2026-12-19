@@ -30,7 +30,7 @@ export type Testimonial = {
   r: string;
   c: string;
 };
-export type NoteName = "compliance" | "ai" | "agile" | "teams";
+export type NoteName = "compliance" | "ai" | "agile" | "teams" | "focus";
 
 /* Image and file paths (files live in public/) */
 export const ASSETS: Record<string, string> = {
@@ -200,6 +200,15 @@ export const POSTS: Post[] = [
     h: ROUTES["post-teams"].path,
     n: "teams",
     cs: [ROUTES["case-leadership"].path, ROUTES["case-erm"].path],
+  },
+  {
+    t: "One thing is needful: the power of prioritisation in product teams",
+    k: "If everything is a priority, nothing is.",
+    p: "Product practice",
+    r: "7 min read",
+    h: ROUTES["post-focus"].path,
+    n: "focus",
+    cs: [ROUTES["case-leadership"].path, ROUTES["case-regverify"].path],
   },
 ];
 

@@ -667,9 +667,52 @@ function noteTeams(lbl: boolean) {
   }
   return `<svg viewBox="0 0 1160 270" role="img" aria-label="A feature team turns a list into shipped features; an empowered team of product, design and engineering works around the customer, with data and AI joining as needed">${s}</svg>`;
 }
+export function noteFocus(lbl: boolean) {
+  let s = "";
+  // everything is a priority: one start point, effort scattering in many directions, none arriving
+  const o = [90, 140] as const;
+  const rays = [
+    [-58, 150],
+    [-34, 175],
+    [-12, 190],
+    [8, 185],
+    [28, 170],
+    [50, 118],
+    [-74, 120],
+    [70, 100],
+  ] as const;
+  rays.forEach(([deg, len]) => {
+    const t = (deg * Math.PI) / 180,
+      ux = Math.cos(t),
+      uy = Math.sin(t),
+      x = o[0] + len * ux,
+      y = o[1] + len * uy;
+    s += `<path class="rule-th" stroke-width="1.5" d="M${o[0]} ${o[1]}L${x.toFixed(1)} ${y.toFixed(1)}"/>`;
+    s += `<path class="rule-th" stroke-width="1.5" d="M${(x - 9 * ux - 5 * uy).toFixed(1)} ${(y - 9 * uy + 5 * ux).toFixed(1)}L${x.toFixed(1)} ${y.toFixed(1)}L${(x - 9 * ux + 5 * uy).toFixed(1)} ${(y - 9 * uy - 5 * ux).toFixed(1)}"/>`;
+  });
+  s += dot(o[0], o[1], 6, "node");
+  s += `<path d="M470 30V240" class="rule-th" stroke-dasharray="3 5"/>`;
+  // one clear objective: the same start, one line, the target reached
+  const a = [560, 140] as const,
+    tx = 1040;
+  s += lens(a[0], 900, a[1], 14, 7, true, "thread", 0.85);
+  s += `<path class="thread" stroke-width="1.5" d="M900 ${a[1]}L${tx - 46} ${a[1]}"/>`;
+  [46, 30, 14].forEach(
+    (r) => (s += `<circle cx="${tx}" cy="${a[1]}" r="${r}" class="rule-th" stroke-width="1.5"/>`),
+  );
+  s += dot(a[0], a[1], 6, "node") + dot(tx, a[1], 7, "node-hl");
+  if (lbl) {
+    s += txt(250, 262, "EVERYTHING IS A PRIORITY", "svg-meta");
+    s += txt(800, 262, "ONE CLEAR OBJECTIVE, FINISHED", "svg-acc");
+    s += txt(tx, a[1] + 74, "OUTCOME", "svg-meta");
+  }
+  return `<svg viewBox="0 0 1160 270" role="img" aria-label="Effort scattered across many priorities reaches nothing; one clear objective reaches its target">${s}</svg>`;
+}
+
 export const NOTE_ART: Record<NoteName, (lbl: boolean) => string> = {
   compliance: noteCompliance,
   ai: noteAI,
   agile: noteAgile,
   teams: noteTeams,
+  focus: noteFocus,
 };

@@ -40,25 +40,25 @@ export default function Page() {
           <Link
             className="featured"
             style={{ color: "var(--ink)", textDecoration: "none" }}
-            href={href("post-teams")}
+            href={href("post-focus")}
           >
             <div className="featured-text">
               <p className="meta">Latest · Product practice · 7 min read</p>
               <h2 className="d-l" style={{ fontSize: "clamp(30px, 5vw, 44px)", lineHeight: "1.1" }}>
-                A room full of product managers is not a product team
+                One thing is needful: the power of prioritisation in product teams
               </h2>
               <p className="h3" style={{ fontWeight: "500" }}>
-                <mark className="hl">Give the team a problem, not a feature list.</mark>
+                <mark className="hl">If everything is a priority, nothing is.</mark>
               </p>
               <p className="summary" style={{ maxWidth: "66ch" }}>
-                Why a group of product managers isn't a product team, and what changes when
-                cross-functional teams own problems and leaders serve them.
+                Why treating every opportunity as compulsory leaves teams finishing nothing, and how
+                one clear objective, deliberately resourced, gets the right thing done first.
               </p>
               <span className="btn-link" style={{ justifySelf: "start" }}>
                 Read the note →
               </span>
             </div>
-            <NoteArt name="teams" className="featured-art" thumb />
+            <NoteArt name="focus" className="featured-art" thumb />
           </Link>
         </div>
       </section>
@@ -67,7 +67,7 @@ export default function Page() {
           <h2 className="h1" style={{ marginBottom: "24px" }}>
             All notes
           </h2>
-          <PostList ids={[3, 0, 1, 2]} />
+          <PostList ids={[4, 3, 0, 1, 2]} />
         </div>
       </section>
     </div>

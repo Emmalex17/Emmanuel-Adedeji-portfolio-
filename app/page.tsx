@@ -185,7 +185,7 @@ export default function Page() {
               All notes →
             </Link>
           </div>
-          <PostList ids={[3, 0, 1]} />
+          <PostList ids={[4, 3, 0]} />
         </div>
       </section>
       <Cta />

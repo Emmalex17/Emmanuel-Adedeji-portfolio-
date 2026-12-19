@@ -13,6 +13,7 @@ export type PageId =
   | "post-ai"
   | "post-agile"
   | "post-teams"
+  | "post-focus"
   | "notes"
   | "about"
   | "coaching"
@@ -66,6 +67,11 @@ export const ROUTES: Record<PageId, { path: string; title: string; nav: string |
   "post-teams": {
     path: "/notes/empowered-product-teams",
     title: "A room full of product managers is not a product team",
+    nav: "notes",
+  },
+  "post-focus": {
+    path: "/notes/one-thing-is-needful",
+    title: "One thing is needful: the power of prioritisation in product teams",
     nav: "notes",
   },
   notes: { path: "/notes", title: "Field Notes", nav: "notes" },
