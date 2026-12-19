@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { shareImage } from "@/lib/site";
 import Link from "next/link";
 import PostRail from "@/components/PostRail";
 import { NoteArt } from "@/components/Figures";
@@ -15,7 +16,9 @@ export const metadata: Metadata = {
     description:
       "Almost every organisation I've worked with describes itself as Agile. There are stand-ups, sprints and boards full of tickets. Yet many of the same teams…",
     url: "/notes/agile-is-a-culture",
+    images: [shareImage("agile-is-a-culture")],
   },
+  twitter: { card: "summary_large_image", images: [shareImage("agile-is-a-culture")] },
 };
 
 export default function Page() {

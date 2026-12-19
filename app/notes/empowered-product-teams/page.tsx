@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { shareImage } from "@/lib/site";
 import Link from "next/link";
 import PostRail from "@/components/PostRail";
 import { NoteArt } from "@/components/Figures";
@@ -15,7 +16,9 @@ export const metadata: Metadata = {
     description:
       'For a long time, I sat in a room that everyone called "the product team". It was full of product managers, about thirteen of us, spread across several…',
     url: "/notes/empowered-product-teams",
+    images: [shareImage("empowered-product-teams")],
   },
+  twitter: { card: "summary_large_image", images: [shareImage("empowered-product-teams")] },
 };
 
 export default function Page() {

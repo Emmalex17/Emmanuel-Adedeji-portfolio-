@@ -36,9 +36,11 @@ app/                     One folder per page; each page.tsx is that page's conte
 components/              Shared pieces: header, cards, post lists, testimonials, diagrams…
 lib/
   routes.ts              Every page's address and title. Change an address here and all links follow
+  site.ts                The main address (www.emmanueladedeji.com), default description, share images
   content.ts             Cards, Field Notes list, testimonials, team chart, file paths
   figures.ts             The diagrams (they return SVG)
-public/                  Images, fonts, CVs, favicon, share image (og.png)
+public/                  Images, fonts, CVs, favicon, and share cards in public/og/
+scripts/share-images.mjs Makes the share cards (see below)
 ```
 
 ## Common edits
@@ -67,6 +69,16 @@ The section appears by itself once it has an entry; with two or more it switches
 3. Add it to `POSTS` in `lib/content.ts` (newest last). `n` picks its drawing in `lib/figures.ts`; `cs` lists the case studies shown beside it.
 4. In the new page, change `<PostRail post={…}>` and `<PostFoot me={…}>` to the post's position in `POSTS`.
 5. Show it on Home and Field Notes by adding its position to the `ids` lists in `app/page.tsx` and `app/notes/page.tsx`.
+
+**Share cards (the picture in WhatsApp and LinkedIn link previews):** each case study and post has its own card in `public/og/`; other pages use `public/og/home.jpg`. After adding a post or changing a title, remake them:
+
+```bash
+npm i -D playwright && npx playwright install chromium   # first time only
+npm run build && npm start                                # terminal 1
+node scripts/share-images.mjs                             # terminal 2, writes public/og/*.jpg
+```
+
+WhatsApp and LinkedIn remember old previews for a while. To check a new one straight away, share the link with `?v=2` on the end, or use LinkedIn's Post Inspector.
 
 **Replace the CVs:** put the new files in `public/cv/` with the same names.
 

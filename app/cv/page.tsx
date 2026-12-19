@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { shareImage } from "@/lib/site";
 import { ASSETS } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -11,7 +12,9 @@ export const metadata: Metadata = {
     description:
       "Head of Product · Senior and Technical Product Manager · Enterprise SaaS, RegTech & AI",
     url: "/cv",
+    images: [shareImage()],
   },
+  twitter: { card: "summary_large_image", images: [shareImage()] },
 };
 
 export default function Page() {

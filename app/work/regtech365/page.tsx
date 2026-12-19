@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { shareImage } from "@/lib/site";
 import Link from "next/link";
 import { Fig, Stage } from "@/components/Figures";
 import { ASSETS } from "@/lib/content";
@@ -14,7 +15,9 @@ export const metadata: Metadata = {
     description:
       "RegTech365 started as an audit management tool. Over two and a half years we grew it into five connected compliance solutions that 300+ organisations…",
     url: "/work/regtech365",
+    images: [shareImage("regtech365")],
   },
+  twitter: { card: "summary_large_image", images: [shareImage("regtech365")] },
 };
 
 export default function Page() {
@@ -209,8 +212,9 @@ export default function Page() {
                 </li>
                 <li>
                   Revenue grew from a first paying audit customer in 2024 to about{" "}
-                  <strong>₦50m</strong> by the end of 2025. Customers came mainly from microfinance banks, alongside capital
-                  market operators, fintechs and enterprise users of audit management.
+                  <strong>₦50m</strong> by the end of 2025. Customers came mainly from microfinance
+                  banks, alongside capital market operators, fintechs and enterprise users of audit
+                  management.
                 </li>
                 <li>
                   <strong>RegPort</strong>, the AML solution, launched at the end of Q3 2025 and

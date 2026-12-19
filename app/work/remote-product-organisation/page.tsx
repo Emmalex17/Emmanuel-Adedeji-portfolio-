@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { shareImage } from "@/lib/site";
 import Link from "next/link";
 import { Team } from "@/components/Figures";
 import { ASSETS } from "@/lib/content";
@@ -14,7 +15,9 @@ export const metadata: Metadata = {
     description:
       "As Head of Product I led about 40–45 people across four products, most of us working remotely. Here is how the organisation was set up, how it ran, and…",
     url: "/work/remote-product-organisation",
+    images: [shareImage("remote-product-organisation")],
   },
+  twitter: { card: "summary_large_image", images: [shareImage("remote-product-organisation")] },
 };
 
 export default function Page() {

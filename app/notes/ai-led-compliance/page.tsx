@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { shareImage } from "@/lib/site";
 import Link from "next/link";
 import PostRail from "@/components/PostRail";
 import { NoteArt } from "@/components/Figures";
@@ -16,7 +17,9 @@ export const metadata: Metadata = {
     description:
       "Regulated organisations are cautious about AI, and they have reason to be. They worry about wrong answers, about sensitive data, and about what a…",
     url: "/notes/ai-led-compliance",
+    images: [shareImage("ai-led-compliance")],
   },
+  twitter: { card: "summary_large_image", images: [shareImage("ai-led-compliance")] },
 };
 
 export default function Page() {

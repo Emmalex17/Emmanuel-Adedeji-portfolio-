@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { shareImage } from "@/lib/site";
 import Link from "next/link";
 import { Fig } from "@/components/Figures";
 import { ASSETS } from "@/lib/content";
@@ -14,7 +15,9 @@ export const metadata: Metadata = {
     description:
       "Two ways I put AI to work in product development: building a full-stack demonstration application myself, and shaping the internal platform our team used…",
     url: "/work/super-atlas-and-remote-coder",
+    images: [shareImage("super-atlas-and-remote-coder")],
   },
+  twitter: { card: "summary_large_image", images: [shareImage("super-atlas-and-remote-coder")] },
 };
 
 export default function Page() {

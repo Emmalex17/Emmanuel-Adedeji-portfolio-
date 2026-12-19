@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { shareImage } from "@/lib/site";
 import Link from "next/link";
 import { NoteArt } from "@/components/Figures";
 import { PostList } from "@/components/Posts";
@@ -14,7 +15,9 @@ export const metadata: Metadata = {
     description:
       "Writing on compliance as a business advantage, AI in regulated work, and how product teams actually work in Nigeria.",
     url: "/notes",
+    images: [shareImage()],
   },
+  twitter: { card: "summary_large_image", images: [shareImage()] },
 };
 
 export default function Page() {

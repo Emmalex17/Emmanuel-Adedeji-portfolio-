@@ -2,11 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { DESCRIPTION, SITE, shareImage } from "@/lib/site";
 import "./globals.css";
-
-const SITE = "https://emmanueladedeji.com";
-const DESCRIPTION =
-  "Emmanuel Adedeji, product leader for enterprise RegTech and AI. Former Head of Product at OPEX Consulting and RegTech365. Case studies, writing and CVs.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
@@ -19,11 +16,10 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "Emmanuel Adedeji",
     title: "Emmanuel Adedeji · Product leader, RegTech & AI",
-    description:
-      "Former Head of Product at OPEX Consulting and RegTech365. Case studies, writing and CVs.",
-    images: ["/og.png"],
+    description: DESCRIPTION,
+    images: [shareImage()],
   },
-  twitter: { card: "summary_large_image" },
+  twitter: { card: "summary_large_image", images: [shareImage()] },
   icons: {
     icon: [
       { url: "/favicon.svg", type: "image/svg+xml" },

@@ -48,8 +48,8 @@ export function PostFoot({ me }: { me: number }) {
         <div style={{ display: "grid", gap: 6, minWidth: 0 }}>
           <p className="h3">Emmanuel Adedeji</p>
           <p className="summary">
-            Product leader for enterprise RegTech and AI, and former Head of Product at OPEX
-            Consulting and RegTech365. Writes about compliance, AI and how product teams work.
+            Product leader for enterprise RegTech and AI. Writes about compliance, AI and how
+            product teams work.
           </p>
           <Link className="btn-link" href={ROUTES.about.path} style={{ justifySelf: "start" }}>
             More about me →

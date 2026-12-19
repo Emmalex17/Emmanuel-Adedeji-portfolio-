@@ -1,7 +1,6 @@
 import type { MetadataRoute } from "next";
 import { ROUTES } from "@/lib/routes";
-
-const SITE = "https://emmanueladedeji.com";
+import { SITE } from "@/lib/site";
 
 /** Every page, for search engines (served at /sitemap.xml). */
 export default function sitemap(): MetadataRoute.Sitemap {

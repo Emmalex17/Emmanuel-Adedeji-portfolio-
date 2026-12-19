@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { shareImage } from "@/lib/site";
 import Link from "next/link";
 import { Fig, Stage } from "@/components/Figures";
 import { ASSETS } from "@/lib/content";
@@ -14,7 +15,9 @@ export const metadata: Metadata = {
     description:
       "Customers were checking people and businesses by hand. I spotted the demand, specified an automated verification service, and we took it from prototype to…",
     url: "/work/regverify",
+    images: [shareImage("regverify")],
   },
+  twitter: { card: "summary_large_image", images: [shareImage("regverify")] },
 };
 
 export default function Page() {

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { shareImage } from "@/lib/site";
 import Link from "next/link";
 import PostRail from "@/components/PostRail";
 import { NoteArt } from "@/components/Figures";
@@ -15,7 +16,9 @@ export const metadata: Metadata = {
     description:
       "For many businesses, the word compliance brings one picture to mind: the regulator arriving to find something wrong, issue a fine and, in the worst case,…",
     url: "/notes/compliance-business-advantage",
+    images: [shareImage("compliance-business-advantage")],
   },
+  twitter: { card: "summary_large_image", images: [shareImage("compliance-business-advantage")] },
 };
 
 export default function Page() {

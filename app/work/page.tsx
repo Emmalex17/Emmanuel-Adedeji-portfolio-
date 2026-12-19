@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { shareImage } from "@/lib/site";
 import Cta from "@/components/Cta";
 import Cards from "@/components/Cards";
 import FilterChips from "@/components/FilterChips";
@@ -13,7 +14,9 @@ export const metadata: Metadata = {
     description:
       "Nearly four years building enterprise SaaS for regulated markets: compliance, risk, audit, agriculture and government. Each case study separates what I…",
     url: "/work",
+    images: [shareImage()],
   },
+  twitter: { card: "summary_large_image", images: [shareImage()] },
 };
 
 export default function Page() {

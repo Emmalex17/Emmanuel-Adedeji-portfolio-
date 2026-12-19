@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { shareImage } from "@/lib/site";
 import Link from "next/link";
 import { MethodLine } from "@/components/Figures";
 import { Testimonials, Quotes } from "@/components/Testimonials";
@@ -14,7 +15,9 @@ export const metadata: Metadata = {
     description:
       "Since August 2023 I've trained aspiring product managers at PORA Tech Academy, remotely, in the same discovery, strategy and delivery practice I use at work.",
     url: "/coaching",
+    images: [shareImage()],
   },
+  twitter: { card: "summary_large_image", images: [shareImage()] },
 };
 
 export default function Page() {

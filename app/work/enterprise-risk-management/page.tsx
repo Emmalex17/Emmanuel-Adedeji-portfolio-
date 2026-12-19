@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { shareImage } from "@/lib/site";
 import Link from "next/link";
 import { Stage } from "@/components/Figures";
 import { ASSETS } from "@/lib/content";
@@ -14,7 +15,9 @@ export const metadata: Metadata = {
     description:
       'Customers called our first risk management module "a glorified Excel sheet", and analytics showed only 1–3 of 50+ customers using it. Three versions…',
     url: "/work/enterprise-risk-management",
+    images: [shareImage("enterprise-risk-management")],
   },
+  twitter: { card: "summary_large_image", images: [shareImage("enterprise-risk-management")] },
 };
 
 export default function Page() {

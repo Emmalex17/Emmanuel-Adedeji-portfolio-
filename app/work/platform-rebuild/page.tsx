@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { shareImage } from "@/lib/site";
 import Link from "next/link";
 import { Fig, Stage } from "@/components/Figures";
 import { href } from "@/lib/routes";
@@ -13,7 +14,9 @@ export const metadata: Metadata = {
     description:
       "RegTech365 was built as a PHP monolith, which didn't match our engineers' strengths. I made the case for moving to Next.js and a microservices-oriented…",
     url: "/work/platform-rebuild",
+    images: [shareImage("platform-rebuild")],
   },
+  twitter: { card: "summary_large_image", images: [shareImage("platform-rebuild")] },
 };
 
 export default function Page() {

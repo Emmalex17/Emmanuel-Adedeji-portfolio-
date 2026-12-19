@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { shareImage } from "@/lib/site";
 import Cta from "@/components/Cta";
 import { MethodLine } from "@/components/Figures";
 import { ASSETS } from "@/lib/content";
@@ -13,7 +14,9 @@ export const metadata: Metadata = {
     description:
       "I'm a product leader for enterprise RegTech and AI. From May 2025 to November 2026 I was Head of Product at OPEX Consulting and its subsidiary RegTech365…",
     url: "/about",
+    images: [shareImage()],
   },
+  twitter: { card: "summary_large_image", images: [shareImage()] },
 };
 
 export default function Page() {

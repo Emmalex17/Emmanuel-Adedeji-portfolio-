@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { shareImage } from "@/lib/site";
 import Link from "next/link";
 import Cta from "@/components/Cta";
 import Cards from "@/components/Cards";
@@ -11,14 +12,16 @@ import { href } from "@/lib/routes";
 export const metadata: Metadata = {
   title: { absolute: "Emmanuel Adedeji · Product leader, RegTech & AI" },
   description:
-    "Product leader for enterprise RegTech and AI. Until November 2026 I was Head of Product at OPEX Consulting and RegTech365, leading a largely remote team…",
+    "Product leader for enterprise RegTech and AI. Led remote product teams of 40+ and grew a compliance platform into an ecosystem used by 300+ organisations.",
   alternates: { canonical: "/" },
   openGraph: {
     title: "Emmanuel Adedeji · Product leader, RegTech & AI",
     description:
-      "Product leader for enterprise RegTech and AI. Until November 2026 I was Head of Product at OPEX Consulting and RegTech365, leading a largely remote team…",
+      "Product leader for enterprise RegTech and AI. Led remote product teams of 40+ and grew a compliance platform into an ecosystem used by 300+ organisations.",
     url: "/",
+    images: [shareImage()],
   },
+  twitter: { card: "summary_large_image", images: [shareImage()] },
 };
 
 export default function Page() {
@@ -34,9 +37,9 @@ export default function Page() {
               I turn regulation into products people <mark className="hl">actually adopt.</mark>
             </h1>
             <p className="lede">
-              Product leader for enterprise RegTech and AI. Until November 2026 I was Head of
-              Product at OPEX Consulting and RegTech365, leading a largely remote team of about
-              40–45 and growing RegTech365 into a compliance ecosystem used by 300+ organisations.
+              Product leader for enterprise RegTech and AI. I&apos;ve led multi-product portfolios
+              and largely remote teams of 40+, and grew a compliance platform into an ecosystem used
+              by 300+ organisations.
             </p>
             <p className="status-line">
               <span className="dot" aria-hidden="true" />
@@ -102,7 +105,7 @@ export default function Page() {
       <section className="sec">
         <div className="wrap">
           <p className="meta" style={{ marginBottom: "16px" }}>
-            Products I worked on at OPEX Consulting and RegTech365
+            Products I&apos;ve led
           </p>
           <div className="logos small">
             <div className="logo-tile">

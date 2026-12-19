@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { shareImage } from "@/lib/site";
 import Link from "next/link";
 import CopyEmail from "@/components/CopyEmail";
 import LocalTime from "@/components/LocalTime";
@@ -14,7 +15,9 @@ export const metadata: Metadata = {
     description:
       "Hiring for a Senior Product Manager or Technical Product Manager role? Email is fastest. I reply within two working days.",
     url: "/contact",
+    images: [shareImage()],
   },
+  twitter: { card: "summary_large_image", images: [shareImage()] },
 };
 
 export default function Page() {
