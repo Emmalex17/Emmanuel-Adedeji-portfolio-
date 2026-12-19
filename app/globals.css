@@ -470,6 +470,14 @@ mark.hl {
   padding-block: 28px;
   border-top: 1px solid var(--rule);
 }
+.footer-id {
+  display: grid;
+  gap: 4px;
+}
+.local-time {
+  font: 400 13px/18px var(--display);
+  color: var(--muted);
+}
 .site-footer nav {
   display: flex;
   gap: 20px;
@@ -1708,4 +1716,28 @@ mark.hl {
 .cs-quote p {
   font: italic 400 19px/29px var(--serif);
   color: var(--ink);
+}
+
+/* Scrollbar: thin and quiet, in the site's line colour, following light and dark mode.
+   The browser still does the scrolling; only the look changes. Phones keep their own fading bars. */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule) transparent;
+}
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--rule);
+  border: 3px solid transparent;
+  border-radius: 10px;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--rule-strong);
+  background-clip: content-box;
 }

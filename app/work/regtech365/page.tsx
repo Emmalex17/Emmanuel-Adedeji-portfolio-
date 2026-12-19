@@ -209,8 +209,8 @@ export default function Page() {
                 </li>
                 <li>
                   Revenue grew from a first paying audit customer in 2024 to about{" "}
-                  <strong>₦50m</strong> by the end of 2025. The initial target of 100 enterprise
-                  customers was exceeded.
+                  <strong>₦50m</strong> by the end of 2025. Customers came mainly from microfinance banks, alongside capital
+                  market operators, fintechs and enterprise users of audit management.
                 </li>
                 <li>
                   <strong>RegPort</strong>, the AML solution, launched at the end of Q3 2025 and

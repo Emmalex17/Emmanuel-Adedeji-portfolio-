@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import CopyEmail from "@/components/CopyEmail";
+import LocalTime from "@/components/LocalTime";
 import { href } from "@/lib/routes";
 
 export const metadata: Metadata = {
@@ -61,9 +62,20 @@ export default function Page() {
                     Open
                   </a>
                 </div>
-                <div className="channel" style={{ borderBottom: "1px solid var(--rule)" }}>
+                <div className="channel">
                   <span className="meta">Based in</span>
                   <span className="val">Abuja, Nigeria · open to remote work and travel</span>
+                </div>
+                <div className="channel">
+                  <span className="meta">Local time</span>
+                  <LocalTime className="val" />
+                </div>
+                <div className="channel" style={{ borderBottom: "1px solid var(--rule)" }}>
+                  <span className="meta">Working hours</span>
+                  <span className="val">
+                    Agreed with each team. I&apos;m used to overlapping with colleagues in other
+                    time zones.
+                  </span>
                 </div>
               </div>
             </div>
