@@ -1,23 +1,21 @@
 import type { Metadata } from "next";
-import { shareImage } from "@/lib/site";
+import { shareImage, DESCRIPTION, HOME_TITLE } from "@/lib/site";
 import Link from "next/link";
 import Cta from "@/components/Cta";
 import Cards from "@/components/Cards";
 import { MethodLine } from "@/components/Figures";
 import { PostList } from "@/components/Posts";
 import { Testimonials, Quotes } from "@/components/Testimonials";
-import { ASSETS } from "@/lib/content";
+import { ASSETS, MARKETS } from "@/lib/content";
 import { href } from "@/lib/routes";
 
 export const metadata: Metadata = {
-  title: { absolute: "Emmanuel Adedeji · Product leader, RegTech & AI" },
-  description:
-    "Product leader for enterprise RegTech and AI. Led remote product teams of 40+ and grew a compliance platform into an ecosystem used by 300+ organisations.",
+  title: { absolute: HOME_TITLE },
+  description: DESCRIPTION,
   alternates: { canonical: "/" },
   openGraph: {
-    title: "Emmanuel Adedeji · Product leader, RegTech & AI",
-    description:
-      "Product leader for enterprise RegTech and AI. Led remote product teams of 40+ and grew a compliance platform into an ecosystem used by 300+ organisations.",
+    title: HOME_TITLE,
+    description: DESCRIPTION,
     url: "/",
     images: [shareImage()],
   },
@@ -31,15 +29,16 @@ export default function Page() {
         <div className="wrap">
           <div className="hero-copy">
             <p className="eyebrow">
-              Head of Product · Enterprise SaaS, RegTech &amp; AI · Remote from Abuja
+              Head of Product · B2B SaaS, Marketplaces &amp; AI · Remote from Abuja
             </p>
             <h1 className="d-xl">
-              I turn regulation into products people <mark className="hl">actually adopt.</mark>
+              I turn complex problems into products people{" "}
+              <mark className="hl">actually adopt.</mark>
             </h1>
             <p className="lede">
-              Product leader for enterprise RegTech and AI. I&apos;ve led multi-product portfolios
-              and largely remote teams of 40+, and grew a compliance platform into an ecosystem used
-              by 300+ organisations.
+              Product leader for B2B SaaS, marketplaces and AI. I&apos;ve built products across
+              RegTech, fintech, AgriTech, EdTech and government, led largely remote teams of 40+,
+              and grew a compliance platform into an ecosystem used by 300+ organisations.
             </p>
             <p className="status-line">
               <span className="dot" aria-hidden="true" />
@@ -90,10 +89,8 @@ export default function Page() {
               <div className="fig-cap">average customer onboarding time</div>
             </div>
             <div>
-              <div className="figure-num">
-                2–3<span className="unit">days</span>
-              </div>
-              <div className="fig-cap">to complete an audit, down from 3–6 months</div>
+              <div className="figure-num">200,000+</div>
+              <div className="fig-cap">farmers reached through Plateau Agric, a state platform</div>
             </div>
             <div>
               <div className="figure-num">200+</div>
@@ -131,10 +128,23 @@ export default function Page() {
       </section>
       <section className="sec">
         <div className="wrap">
+          <h2 className="h1">Markets I&apos;ve built for</h2>
+          <div className="markets">
+            {MARKETS.map(([t, p]) => (
+              <div className="market" key={t}>
+                <h3>{t}</h3>
+                <p>{p}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section className="sec">
+        <div className="wrap">
           <div className="sec-head">
             <h2 className="h1">Selected work</h2>
             <Link className="btn-link" href={href("work")}>
-              All six case studies →
+              All seven case studies →
             </Link>
           </div>
           <Cards which="featured" />

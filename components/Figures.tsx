@@ -2,6 +2,7 @@
    these components place it, so the visuals stay identical to the design. */
 import { FIGS, NOTE_ART, methodLine, stageMarker } from "@/lib/figures";
 import { TEAM, type NoteName } from "@/lib/content";
+import LightPlay from "./LightPlay";
 
 /** A case-study figure: wide version for desktop, compact version for phones. */
 export function Fig({ name }: { name: keyof typeof FIGS }) {
@@ -13,7 +14,7 @@ export function Fig({ name }: { name: keyof typeof FIGS }) {
 export function MethodLine({ captions = false }: { captions?: boolean }) {
   let html = methodLine(captions);
   if (!captions) html = html.replace(/class="ml /g, 'class="ml no-cap ');
-  return <div dangerouslySetInnerHTML={{ __html: html }} />;
+  return <LightPlay html={html} />;
 }
 
 /** Progress marker at the top of each case-study section (0 = Problem … 4 = Impact). */

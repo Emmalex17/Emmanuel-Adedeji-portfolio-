@@ -55,13 +55,45 @@ export function bundle(
 }
 export const dot = (x: number, y: number, r: number, cls: string) =>
   `<circle cx="${x}" cy="${y}" r="${r}" class="${cls}"/>`;
+/* The light on the method line: every line fills with light from Problem to Impact, slightly out
+   of step so the bundles shimmer, then the end point bursts and settles into a glow.
+   k = "h" (wide) or "v" (vertical) keeps the filter ids unique. Timing lives in globals.css. */
+function lightDefs(k: string) {
+  return `<defs><filter id="mlg-${k}" filterUnits="userSpaceOnUse" x="-40" y="-40" width="1260" height="640"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
+}
+/** Copies of the given lines as light paths, each starting a little after `start` seconds. */
+function flow(paths: string, cls: string, k: string, start: number, spread: number, w: number) {
+  let i = 0;
+  const lit = paths.replace(/<path class="[^"]*" opacity="[^"]*"/g, () => {
+    const d = start + ((i++ * 0.37) % 1) * spread;
+    return `<path class="ml-flow" pathLength="100" style="animation-delay:${d.toFixed(2)}s"`;
+  });
+  return `<g class="ml-o ${cls}" stroke-width="${w}" filter="url(#mlg-${k})">${lit}</g>`;
+}
+function burst(x: number, y: number, k: string) {
+  let rays = "";
+  for (let a = 0; a < 360; a += 45) {
+    const r = (a * Math.PI) / 180,
+      c = Math.cos(r),
+      sn = Math.sin(r);
+    rays += `<path d="M${(x + c * 12).toFixed(1)} ${(y + sn * 12).toFixed(1)}L${(x + c * 24).toFixed(1)} ${(y + sn * 24).toFixed(1)}"/>`;
+  }
+  const o = `style="transform-origin:${x}px ${y}px"`;
+  return (
+    `<circle class="ml-halo" cx="${x}" cy="${y}" r="13" filter="url(#mlg-${k})"/>` +
+    `<circle class="ml-flash" cx="${x}" cy="${y}" r="9" ${o}/>` +
+    `<circle class="ml-ring" cx="${x}" cy="${y}" r="8" ${o}/>` +
+    `<g class="ml-rays" ${o}>${rays}</g>`
+  );
+}
 export function methodLine(caps: boolean) {
   const P = 100,
     S = 500,
     D = 900,
     I = 1100,
     cy = 70;
-  let g = "";
+  let g = "",
+    scatterH = "";
   (
     [
       [8, 40],
@@ -77,11 +109,19 @@ export function methodLine(caps: boolean) {
     ] as const
   ).forEach(([x, y]) => {
     g += `<path class="rule-th" opacity=".5" d="M${x} ${y}L${P} ${cy}"/>` + dot(x, y, 1.8, "dotm");
+    scatterH += `<path class="x" opacity="1" d="M${x} ${y}L${P} ${cy}"/>`;
   });
   g +=
     lens(P, S, cy, 52, 11, true, "rule-th", 0.9) +
     lens(S, D, cy, 40, 9, true, "thread", 0.85) +
     `<path class="thread" stroke-width="1.5" d="M${D} ${cy}L${I} ${cy}"/>`;
+  // Light layers: hidden until the diagram plays (see .ml.play in globals.css)
+  g +=
+    lightDefs("h") +
+    flow(scatterH, "ml-o0", "h", 0, 0.25, 1.2) +
+    flow(lens(P, S, cy, 52, 11, true, "x", 1), "ml-o1", "h", 0.3, 0.3, 1.4) +
+    flow(lens(S, D, cy, 40, 9, true, "x", 1), "ml-o2", "h", 1.25, 0.25, 1.7) +
+    flow(`<path class="x" opacity="1" d="M${D} ${cy}L${I} ${cy}"/>`, "ml-o3", "h", 2.05, 0, 3.2);
   [950, 1000, 1050].forEach(
     (x) => (g += `<path class="thread" stroke-width="1.5" d="M${x} ${cy - 6}L${x} ${cy + 6}"/>`),
   );
@@ -89,7 +129,8 @@ export function methodLine(caps: boolean) {
     dot(P, cy, 5, "node") +
     dot(S, cy, 5, "node") +
     dot(D, cy, 6, "node-hl") +
-    dot(I, cy, 6, "node-end");
+    dot(I, cy, 6, "node-end") +
+    burst(I, cy, "h");
   const xs = [P, 300, S, 700, I + 6];
   let h = `<div class="ml ml-h"><svg viewBox="0 0 1160 132" role="img" aria-label="Method: problem, discovery, strategy, delivery, impact">${g}</svg><div style="position:relative;height:${caps ? 118 : 28}px">`;
   xs.forEach((x, i) => {
@@ -101,8 +142,9 @@ export function methodLine(caps: boolean) {
     vP = 44,
     vS = 244,
     vD = 424,
-    vI = 520;
-  let v = "";
+    vI = 496;
+  let v = "",
+    scatterV = "";
   (
     [
       [10, 4],
@@ -115,21 +157,29 @@ export function methodLine(caps: boolean) {
     ] as const
   ).forEach(([x, y]) => {
     v += `<path class="rule-th" opacity=".5" d="M${x} ${y}L${cx} ${vP}"/>` + dot(x, y, 1.6, "dotm");
+    scatterV += `<path class="x" opacity="1" d="M${x} ${y}L${cx} ${vP}"/>`;
   });
   v +=
     lens(vP, vS, cx, 20, 9, false, "rule-th", 0.9) +
     lens(vS, vD, cx, 16, 7, false, "thread", 0.85) +
     `<path class="thread" stroke-width="1.5" d="M${cx} ${vD}L${cx} ${vI}"/>`;
-  [448, 472, 496].forEach(
+  v +=
+    lightDefs("v") +
+    flow(scatterV, "ml-o0", "v", 0, 0.25, 1.2) +
+    flow(lens(vP, vS, cx, 20, 9, false, "x", 1), "ml-o1", "v", 0.3, 0.3, 1.4) +
+    flow(lens(vS, vD, cx, 16, 7, false, "x", 1), "ml-o2", "v", 1.25, 0.25, 1.7) +
+    flow(`<path class="x" opacity="1" d="M${cx} ${vD}L${cx} ${vI}"/>`, "ml-o3", "v", 2.05, 0, 3.2);
+  [442, 460, 478].forEach(
     (y) => (v += `<path class="thread" stroke-width="1.5" d="M${cx - 6} ${y}L${cx + 6} ${y}"/>`),
   );
   v +=
     dot(cx, vP, 5, "node") +
     dot(cx, vS, 5, "node") +
     dot(cx, vD, 6, "node-hl") +
-    dot(cx, vI, 6, "node-end");
+    dot(cx, vI, 6, "node-end") +
+    burst(cx, vI, "v");
   const ys = [vP, (vP + vS) / 2, vS, (vS + vD) / 2, vI];
-  h += `<div class="ml ml-v"><svg viewBox="0 0 60 540" width="60" height="540" aria-hidden="true">${v}</svg><div class="rows" style="height:${caps ? 580 : 540}px">`;
+  h += `<div class="ml ml-v"><svg viewBox="0 0 60 520" width="60" height="520" aria-hidden="true">${v}</svg><div class="rows" style="height:${caps ? 560 : 520}px">`;
   ys.forEach((y, i) => {
     h += `<div class="row" style="top:${y - 8}px"><span class="meta">${STAGES[i][0]}</span>${caps ? `<p>${STAGES[i][1]}</p>` : ""}</div>`;
   });
@@ -483,7 +533,61 @@ function coderCmp() {
   s += box(56, 430, 200, 36, "Engineer review", true);
   return `<svg class="cmp" viewBox="0 0 310 476" role="img" aria-label="Product documents feed AI, which generates code, tests and pull requests for engineer review">${s}</svg>`;
 }
+
+/* AgriTech case study: FarmsAgora modules carried over into Plateau Agric */
+function agriWide() {
+  let s = txt(130, 32, "FARMSAGORA · 2023") + txt(510, 32, "PLATEAU AGRIC · 2026", "svg-acc");
+  const left = [
+    "Agri-loans · ROI",
+    "Lender · agent · farmer apps",
+    "Marketplace",
+    "Warehouse inventory",
+  ];
+  const right = ["Farmer registry", "Input distribution", "Warehouse to sale", "Sales and revenue"];
+  left.forEach((l, i) => {
+    const y = 50 + i * 62;
+    s += box(30, y, 200, 44, l) + bundle(230, y + 22, 320, 165, 3, 5, "rule-th", 0.55);
+  });
+  s += dot(320, 165, 5, "node");
+  right.forEach((l, i) => {
+    const y = 50 + i * 62;
+    s +=
+      bundle(325, 165, 410, y + 22, 3, 5, "thread", 0.8) +
+      `<circle cx="410" cy="${y + 22}" r="3" style="fill:var(--thread)"/>` +
+      box(410, y, 200, 44, l, i === 1);
+  });
+  const halo =
+    'style="paint-order:stroke;stroke:var(--sunk);stroke-width:6px;stroke-linejoin:round"';
+  s +=
+    `<text x="320" y="198" class="svg-meta" text-anchor="middle" ${halo}>CONCEPTS</text>` +
+    `<text x="320" y="214" class="svg-meta" text-anchor="middle" ${halo}>CARRIED OVER</text>` +
+    txt(130, 320, "DID NOT REACH ADOPTION") +
+    bundle(510, 294, 510, 312, 3, 4, "thread", 0.8) +
+    dot(510, 318, 5, "node") +
+    txt(510, 344, "200,000+ FARMERS", "svg-acc");
+  return `<svg class="wd" viewBox="0 0 640 360" role="img" aria-label="FarmsAgora's agri-loans, user apps, marketplace and warehouse inventory carried over into Plateau Agric's farmer registry, input distribution, warehouse-to-sale tracking and sales, which reached 200,000+ farmers">${s}</svg>`;
+}
+function agriCmp() {
+  let s = txt(155, 18, "FARMSAGORA · 2023");
+  ["Agri-loans · apps", "Marketplace · inventory"].forEach((l, i) => {
+    s += box(55, 30 + i * 52, 200, 40, l);
+  });
+  s +=
+    bundle(155, 122, 155, 170, 3, 5, "rule-th", 0.8) +
+    txt(170, 152, "CARRIED OVER", "svg-meta", "start") +
+    txt(155, 188, "PLATEAU AGRIC · 2026", "svg-acc");
+  ["Farmer registry", "Input distribution", "Warehouse to sale"].forEach((l, i) => {
+    s += box(55, 200 + i * 52, 200, 40, l, i === 1);
+  });
+  s +=
+    bundle(155, 352, 155, 372, 3, 4, "thread", 0.8) +
+    dot(155, 380, 5, "node") +
+    txt(155, 404, "200,000+ FARMERS", "svg-acc");
+  return `<svg class="cmp" viewBox="0 0 310 414" role="img" aria-label="FarmsAgora's loans, apps, marketplace and inventory carried over into Plateau Agric's farmer registry, input distribution and warehouse tracking, which reached 200,000+ farmers">${s}</svg>`;
+}
+
 export const FIGS: Record<string, [() => string, () => string]> = {
+  agri: [agriWide, agriCmp],
   family: [famWide, famCmp],
   prd: [prdWide, prdCmp],
   flow: [flowWide, flowCmp],

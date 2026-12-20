@@ -37,7 +37,7 @@ components/              Shared pieces: header, cards, post lists, testimonials,
 lib/
   routes.ts              Every page's address and title. Change an address here and all links follow
   site.ts                The main address (www.emmanueladedeji.com), default description, share images
-  content.ts             Cards, Field Notes list, testimonials, team chart, file paths
+  content.ts             Cards, markets, side projects, Field Notes list, testimonials, team chart, file paths
   figures.ts             The diagrams (they return SVG)
 public/                  Images, fonts, CVs, favicon, and share cards in public/og/
 scripts/share-images.mjs Makes the share cards (see below)
@@ -46,6 +46,10 @@ scripts/share-images.mjs Makes the share cards (see below)
 ## Common edits
 
 **Change text on a page:** open that page's `page.tsx` in `app/` and edit the words between the tags.
+
+**Work filters:** each case-study card in `CASES` (`lib/content.ts`) has an `f` field listing the filters it appears under, by skill (`Strategy`, `AI`, `Technical`, `Leadership`) and by market (`RegTech`, `Fintech`, `AgriTech`, `Gov`). The buttons themselves are in `components/FilterChips.tsx`.
+
+**Markets and side projects:** the "Markets I've built for" strip on Home reads from `MARKETS`, and the "Beyond the case studies" cards on Work read from `EXTRAS`, both in `lib/content.ts`. Give an extra a `link` to show an "Open" button; leave it out when there is nothing public to open.
 
 **Add a testimonial:** add an entry to `TESTIMONIALS` in `lib/content.ts`:
 

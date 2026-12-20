@@ -5,12 +5,12 @@ import { ASSETS } from "@/lib/content";
 export const metadata: Metadata = {
   title: "CV",
   description:
-    "Head of Product · Senior and Technical Product Manager · Enterprise SaaS, RegTech & AI",
+    "Head of Product · Senior and Technical Product Manager · B2B SaaS, Marketplaces & AI",
   alternates: { canonical: "/cv" },
   openGraph: {
     title: "CV",
     description:
-      "Head of Product · Senior and Technical Product Manager · Enterprise SaaS, RegTech & AI",
+      "Head of Product · Senior and Technical Product Manager · B2B SaaS, Marketplaces & AI",
     url: "/cv",
     images: [shareImage()],
   },
@@ -26,8 +26,8 @@ export default function Page() {
             <p className="eyebrow">Curriculum vitae · Updated Dec 2026</p>
             <h1 className="d-l">Emmanuel Adedeji</h1>
             <p className="lede">
-              Head of Product · Senior and Technical Product Manager · Enterprise SaaS, RegTech
-              &amp; AI
+              Head of Product · Senior and Technical Product Manager · B2B SaaS, Marketplaces &amp;
+              AI
             </p>
             <p className="meta" style={{ overflowWrap: "anywhere" }}>
               Abuja, Nigeria · open to remote work and travel · emmanueladedeji67@gmail.com

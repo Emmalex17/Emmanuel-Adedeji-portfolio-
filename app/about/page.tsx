@@ -7,12 +7,12 @@ import { ASSETS } from "@/lib/content";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "I'm a product leader for enterprise RegTech and AI. From May 2025 to November 2026 I was Head of Product at OPEX Consulting and its subsidiary RegTech365…",
+    "I'm a product leader for B2B SaaS, marketplaces and AI. As Head of Product at OPEX Consulting and RegTech365, I led products across RegTech, AgriTech and government…",
   alternates: { canonical: "/about" },
   openGraph: {
     title: "About",
     description:
-      "I'm a product leader for enterprise RegTech and AI. From May 2025 to November 2026 I was Head of Product at OPEX Consulting and its subsidiary RegTech365…",
+      "I'm a product leader for B2B SaaS, marketplaces and AI. As Head of Product at OPEX Consulting and RegTech365, I led products across RegTech, AgriTech and government…",
     url: "/about",
     images: [shareImage()],
   },
@@ -38,9 +38,9 @@ export default function Page() {
               <p className="eyebrow">About</p>
               <h1 className="d-l">Hi, I'm Emmanuel.</h1>
               <p className="lede">
-                I'm a product leader for enterprise RegTech and AI. From May 2025 to November 2026 I
-                was Head of Product at OPEX Consulting and its subsidiary RegTech365 Limited,
-                working mostly remotely from Abuja.
+                I'm a product leader for B2B SaaS, marketplaces and AI. As Head of Product at OPEX
+                Consulting and its subsidiary RegTech365 Limited, I led products across RegTech,
+                AgriTech, EdTech and government, working mostly remotely from Abuja.
               </p>
               <p className="summary">
                 I studied English Education, and I still think product work is mostly clear writing
@@ -48,11 +48,14 @@ export default function Page() {
                 2023, became a Product Analyst, moved fully onto RegTech365 in April 2024, and grew
                 into Head of Product. In September 2026 I was promoted to the Senior Product Manager
                 grade, in recognition of my contributions and performance. Alongside that, I train
-                new product managers at PORA Tech Academy.
+                new product managers at PORA Tech Academy, and I build products of my own:
+                Storehaus, a web app for church programme treasurers, is live.
               </p>
               <div className="tags">
-                <span className="tag">Enterprise SaaS</span>
+                <span className="tag">B2B SaaS</span>
                 <span className="tag">RegTech &amp; GRC</span>
+                <span className="tag">Fintech</span>
+                <span className="tag">AgriTech &amp; marketplaces</span>
                 <span className="tag">AI-enabled products</span>
                 <span className="tag">Remote leadership</span>
               </div>
@@ -66,10 +69,19 @@ export default function Page() {
           <MethodLine />
           <div className="beliefs">
             <div className="principle">
-              <h3 className="h3">Compliance is a product problem</h3>
+              <h3 className="h3">Find the problem before the feature</h3>
               <p>
-                Regulation sets the floor. Whether a team uses the tool every day is a design and
-                product question, and that is where I spend my time.
+                My first product, FarmsAgora, was built for about six months before it met the
+                market, and it never found its fit. Now discovery comes first, and we ship small to
+                learn early.
+              </p>
+            </div>
+            <div className="principle">
+              <h3 className="h3">Constraints are product inputs</h3>
+              <p>
+                Regulation, tax rules and how a ministry or a bank actually works set the floor.
+                Whether people use the product every day is a design and product question, and that
+                is where I spend my time.
               </p>
             </div>
             <div className="principle">
@@ -86,10 +98,6 @@ export default function Page() {
                 of 50+ customers used it. Two versions later it finds risks for customers and
                 recommends controls.
               </p>
-            </div>
-            <div className="principle">
-              <h3 className="h3">Teach what you practise</h3>
-              <p>Training product managers at PORA keeps my own habits honest.</p>
             </div>
           </div>
         </div>
@@ -131,6 +139,17 @@ export default function Page() {
           <h2 className="h1" style={{ marginBottom: "24px" }}>
             Career
           </h2>
+          <div className="tl-item">
+            <p className="meta">Dec 2026 – now</p>
+            <div>
+              <p className="role">Founder &amp; builder</p>
+              <p className="org">Storehaus · independent product</p>
+              <p>
+                A web app for church programme treasurers: gifts, spending and final reports,
+                offline-first. Designed and built with Claude Code in 3–4 days; live and piloted.
+              </p>
+            </div>
+          </div>
           <div className="tl-item">
             <p className="meta">May 2025 – Nov 2026</p>
             <div>
@@ -175,8 +194,9 @@ export default function Page() {
               <p className="role">Product Analyst</p>
               <p className="org">OPEX Consulting Ltd</p>
               <p>
-                FarmsAgora from July 2023, then RegTech365 from April 2024: discovery, requirements,
-                QA and wireframing.
+                FarmsAgora from July 2023: owned the agri-loan feature (PRD, user stories) and acted
+                as Scrum Master. RegTech365 from April 2024: discovery, requirements, QA and
+                wireframing.
               </p>
             </div>
           </div>
@@ -186,7 +206,8 @@ export default function Page() {
               <p className="role">Product Intern</p>
               <p className="org">OPEX Consulting Ltd · FarmsAgora</p>
               <p>
-                First product role: an AgriTech marketplace with inventory and farmer financing.
+                First product role, on an AgriTech platform for farmer finance, a marketplace and
+                inventory: test cases first, then requirements and design.
               </p>
             </div>
           </div>

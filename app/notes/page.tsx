@@ -8,12 +8,12 @@ import { href } from "@/lib/routes";
 export const metadata: Metadata = {
   title: "Field Notes",
   description:
-    "Writing on compliance as a business advantage, AI in regulated work, and how product teams actually work in Nigeria.",
+    "Writing on focus, empowered product teams, AI and compliance, from inside product teams in Nigeria.",
   alternates: { canonical: "/notes" },
   openGraph: {
     title: "Field Notes",
     description:
-      "Writing on compliance as a business advantage, AI in regulated work, and how product teams actually work in Nigeria.",
+      "Writing on focus, empowered product teams, AI and compliance, from inside product teams in Nigeria.",
     url: "/notes",
     images: [shareImage()],
   },
@@ -27,10 +27,10 @@ export default function Page() {
         <div className="wrap">
           <div className="intro">
             <p className="eyebrow">Field Notes</p>
-            <h1 className="d-l">Notes from inside regulated products</h1>
+            <h1 className="d-l">Notes on building products in complex markets</h1>
             <p className="lede">
-              Writing on compliance as a business advantage, AI in regulated work, and how product
-              teams actually work in Nigeria.
+              Writing on focus, empowered product teams, AI and compliance, from inside product
+              teams in Nigeria.
             </p>
           </div>
         </div>

@@ -5,7 +5,10 @@ export const SITE = "https://www.emmanueladedeji.com";
 
 /** Used where a page has no description of its own, and in link previews of the home page. */
 export const DESCRIPTION =
-  "Product leader for enterprise RegTech and AI. Led remote product teams of 40+ and grew a compliance platform into an ecosystem used by 300+ organisations.";
+  "Product leader for B2B SaaS, marketplaces and AI. Built products across RegTech, fintech, AgriTech and government, led remote teams of 40+, and grew a compliance platform to 300+ organisations.";
+
+/** The home page title, also the default title in browser tabs and link previews. */
+export const HOME_TITLE = "Emmanuel Adedeji · Product leader, B2B SaaS & AI";
 
 /**
  * The picture shown when a page is shared on WhatsApp, LinkedIn, Slack or email.
@@ -17,6 +20,6 @@ export function shareImage(slug = "home") {
     url: `/og/${slug}.jpg`,
     width: 1200,
     height: 630,
-    alt: "Emmanuel Adedeji · Product leader, RegTech & AI",
+    alt: HOME_TITLE,
   };
 }

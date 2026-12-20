@@ -8,7 +8,7 @@ import { href } from "@/lib/routes";
 
 const TITLE = "One thing is needful: the power of prioritisation in product teams";
 const DESCRIPTION =
-  "Every software product company has more opportunities than people. The problem starts when an organisation treats all of them as compulsory.";
+  "Most software companies have more opportunities than people. The problem starts when an organisation treats all of them as compulsory.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -47,10 +47,10 @@ export default function Page() {
           <div className="post-body">
             <article className="article">
               <p className="body-long">
-                Every software product company I&apos;ve worked with has had the same happy problem:
-                more opportunities than people. A product can grow in many directions, customers
-                keep asking for more, and new business opportunities keep appearing. None of that is
-                the problem. The problem starts when an organisation treats all of it as compulsory.
+                Most software companies I&apos;ve worked with have had the same happy problem: more
+                opportunities than people. A product can grow in many directions, customers keep
+                asking for more, and new business opportunities keep appearing. None of that is the
+                problem. The problem starts when an organisation treats all of it as compulsory.
               </p>
 
               <h2 className="post-h" id="focus-s1">

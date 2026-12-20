@@ -585,22 +585,10 @@ mark.hl {
   max-width: 340px;
   aspect-ratio: 4/5;
   object-fit: cover;
-  -webkit-mask-image: linear-gradient(
-      to right,
-      transparent 0,
-      #000 22%,
-      #000 78%,
-      transparent 100%
-    ),
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 22%, #000 78%, transparent 100%),
     radial-gradient(ellipse 80% 95% at 50% 100%, #000 60%, transparent 100%);
   -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(
-      to right,
-      transparent 0,
-      #000 22%,
-      #000 78%,
-      transparent 100%
-    ),
+  mask-image: linear-gradient(to right, transparent 0, #000 22%, #000 78%, transparent 100%),
     radial-gradient(ellipse 80% 95% at 50% 100%, #000 60%, transparent 100%);
   mask-composite: intersect;
 }
@@ -613,6 +601,14 @@ mark.hl {
 }
 .hero-visual {
   margin-bottom: -64px;
+}
+@media (max-width: 899px) {
+  .hero-visual {
+    min-height: 340px;
+  }
+  .hero-visual .portrait-blend {
+    max-width: 264px;
+  }
 }
 @media (min-width: 900px) {
   .hero-visual {
@@ -864,10 +860,170 @@ mark.hl {
   .ml-v {
     display: grid;
   }
-  .ml.no-cap {
+  .ml-h {
     display: none;
   }
 }
+.ml-v {
+  grid-template-columns: 60px minmax(0, 1fr);
+}
+.ml-v svg {
+  width: 60px;
+  height: auto;
+}
+
+/* Method line light: every line fills with light, faint at Problem and stronger towards Delivery,
+   they meet in one bright beam, and Impact bursts, then settles into a glow. The lines stay gently lit.
+   Plays when the diagram comes into view and on click or tap (components/LightPlay.tsx). */
+.ml-o {
+  opacity: 0;
+}
+.ml-flow {
+  fill: none;
+  stroke: var(--thread);
+  stroke-dasharray: 100 200;
+  stroke-dashoffset: 100;
+}
+.ml-o3 .ml-flow {
+  stroke: var(--hl);
+}
+.ml-halo,
+.ml-flash {
+  fill: var(--hl);
+  opacity: 0;
+}
+.ml-ring,
+.ml-rays {
+  fill: none;
+  stroke: var(--hl);
+  stroke-width: 2;
+  stroke-linecap: round;
+  opacity: 0;
+}
+.ml.play .ml-o {
+  opacity: var(--pk);
+  animation: ml-settle 0.9s ease-in-out 3.05s forwards;
+}
+.ml.play .ml-o0 {
+  --pk: 0.45;
+  --end: 0.35;
+  --dur: 0.45s;
+}
+.ml.play .ml-o1 {
+  --pk: 0.6;
+  --end: 0.35;
+  --dur: 1s;
+}
+.ml.play .ml-o2 {
+  --pk: 0.85;
+  --end: 0.55;
+  --dur: 0.85s;
+}
+.ml.play .ml-o3 {
+  --pk: 1;
+  --end: 0.7;
+  --dur: 0.4s;
+}
+.ml.play .ml-flow {
+  animation-name: ml-draw;
+  animation-duration: var(--dur);
+  animation-timing-function: ease-in-out;
+  animation-fill-mode: both;
+}
+.ml.play .ml-flash {
+  animation: ml-flash 0.6s ease-out 2.45s both;
+}
+.ml.play .ml-ring {
+  animation: ml-ring 0.75s ease-out 2.45s both;
+}
+.ml.play .ml-rays {
+  animation: ml-rays 0.6s ease-out 2.5s both;
+}
+.ml.play .ml-halo {
+  animation: ml-halo 1s ease-out 2.45s forwards;
+}
+@keyframes ml-draw {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes ml-settle {
+  to {
+    opacity: var(--end);
+  }
+}
+@keyframes ml-flash {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  25% {
+    opacity: 1;
+    transform: scale(1.6);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+@keyframes ml-ring {
+  0% {
+    opacity: 0;
+    transform: scale(1);
+  }
+  10% {
+    opacity: 0.9;
+    transform: scale(1.4);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(6);
+  }
+}
+@keyframes ml-rays {
+  0% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  15% {
+    opacity: 1;
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+}
+@keyframes ml-halo {
+  0% {
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.45;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ml.play *,
+  .ml.play .ml-o {
+    animation: none !important;
+  }
+  .ml.play .ml-o {
+    opacity: var(--end);
+  }
+  .ml.play .ml-flow {
+    stroke-dashoffset: 0;
+  }
+  .ml.play .ml-halo {
+    opacity: 0.45;
+  }
+}
+
 .thread {
   fill: none;
   stroke: var(--thread);
@@ -1248,12 +1404,11 @@ mark.hl {
   max-height: 32px;
 }
 .also {
-  margin-top: 48px;
+  margin-top: 56px;
   border-top: 1px solid var(--rule);
   padding-top: 24px;
   display: grid;
-  gap: 8px;
-  max-width: 860px;
+  gap: 16px;
 }
 .cs-narrow {
   display: grid;
@@ -1740,4 +1895,90 @@ html {
 ::-webkit-scrollbar-thumb:hover {
   background: var(--rule-strong);
   background-clip: content-box;
+}
+
+/* Work page filters: two labelled rows (by skill, by market) */
+.chip-groups {
+  display: grid;
+  gap: 12px;
+}
+.chip-group {
+  display: grid;
+  gap: 8px;
+}
+@media (min-width: 768px) {
+  .chip-group {
+    grid-template-columns: 104px 1fr;
+    align-items: center;
+  }
+}
+
+/* Markets strip on Home: where I've built products, with one line of proof each */
+.markets {
+  display: grid;
+  gap: 0 32px;
+  margin-top: 24px;
+}
+@media (min-width: 640px) {
+  .markets {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1000px) {
+  .markets {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.market {
+  border-top: 1px solid var(--rule);
+  padding: 16px 0 20px;
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.market h3 {
+  font: 600 18px/24px var(--display);
+  color: var(--ink);
+}
+.market p {
+  font: 400 16px/24px var(--serif);
+  color: var(--muted);
+}
+
+/* Work page: smaller work beyond the case studies */
+.extras {
+  display: grid;
+  gap: 24px;
+  margin-top: 20px;
+}
+@media (min-width: 768px) {
+  .extras {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.extra {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  padding: 24px;
+  border: 1px dashed var(--rule-strong);
+  min-width: 0;
+}
+.extra h3 {
+  font: 600 20px/26px var(--display);
+  color: var(--ink);
+}
+.extra .summary {
+  font-size: 17px;
+  line-height: 26px;
+}
+.extra .tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.extra a.more {
+  font: 550 14px/20px var(--display);
+  color: var(--accent);
+  justify-self: start;
 }

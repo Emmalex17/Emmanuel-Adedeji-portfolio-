@@ -283,8 +283,8 @@ export default function Page() {
           </div>
           <div className="next-cs">
             <p className="meta">Next case study</p>
-            <Link className="btn-link" href={href("case-erm")}>
-              Enterprise Risk Management: from spreadsheet to risk intelligence →
+            <Link className="btn-link" href={href("case-agri")}>
+              FarmsAgora to Plateau Agric: an AgriTech lesson that paid off →
             </Link>
           </div>
         </div>

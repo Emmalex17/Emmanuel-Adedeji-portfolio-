@@ -29,7 +29,7 @@ export default function Page() {
             <Link className="btn-link" style={{ justifySelf: "start" }} href={href("work")}>
               ← All work
             </Link>
-            <p className="eyebrow">Case study 06 · Leadership · May 2025 – Nov 2026</p>
+            <p className="eyebrow">Case study 07 · Leadership · May 2025 – Nov 2026</p>
             <h1 className="d-l" style={{ maxWidth: "900px" }}>
               Leading a remote product organisation
             </h1>
@@ -146,7 +146,8 @@ export default function Page() {
                 Product I received updates and gave direction, shaped strategy and requirements,
                 identified and documented risks and made sure they were addressed, followed up
                 closely with the Product Manager leading it, and made sure the team had the
-                resources it needed.
+                resources it needed. How it grew out of FarmsAgora is its own{" "}
+                <Link href={href("case-agri")}>case study</Link>.
               </p>
             </div>
             <aside className="mnote">

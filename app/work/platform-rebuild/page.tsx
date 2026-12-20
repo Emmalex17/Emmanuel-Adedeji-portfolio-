@@ -28,7 +28,7 @@ export default function Page() {
             <Link className="btn-link" style={{ justifySelf: "start" }} href={href("work")}>
               ← All work
             </Link>
-            <p className="eyebrow">Case study 04 · Architecture · May 2024 – 2025</p>
+            <p className="eyebrow">Case study 05 · Architecture · May 2024 – 2025</p>
             <h1 className="d-l" style={{ maxWidth: "900px" }}>
               Rebuilding the platform: PHP to Next.js
             </h1>

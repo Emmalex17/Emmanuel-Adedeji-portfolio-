@@ -32,7 +32,7 @@ export default function Page() {
             <div className="logo-tile cs-logo">
               <img alt="RegPort" src={ASSETS.regport} />
             </div>
-            <p className="eyebrow">Case study 03 · AML · Part of RegPort</p>
+            <p className="eyebrow">Case study 04 · AML · Part of RegPort</p>
             <h1 className="d-l" style={{ maxWidth: "900px" }}>
               RegVerify: automated verification in 3–4 weeks
             </h1>

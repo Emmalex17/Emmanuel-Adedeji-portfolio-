@@ -9,8 +9,9 @@ export default function Cta() {
         <div className="cta">
           <h2 className="h1">Hiring a Senior or Technical Product Manager?</h2>
           <p className="summary">
-            I&apos;m open to Senior Product Manager and Technical Product Manager roles, remote or
-            with travel. I reply within two working days.
+            I&apos;m open to Senior Product Manager and Technical Product Manager roles in B2B SaaS,
+            fintech, AgriTech, health tech, e-commerce and consumer products, remote or with travel.
+            I reply within two working days.
           </p>
           <div className="actions">
             <Link className="btn btn-primary" href={ROUTES.contact.path}>

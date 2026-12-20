@@ -29,7 +29,7 @@ export default function Page() {
             <Link className="btn-link" style={{ justifySelf: "start" }} href={href("work")}>
               ← All work
             </Link>
-            <p className="eyebrow">Case study 05 · AI · Hands-on build</p>
+            <p className="eyebrow">Case study 06 · AI · Hands-on build</p>
             <h1 className="d-l" style={{ maxWidth: "900px" }}>
               Super Atlas and Remote Coder: building with AI
             </h1>

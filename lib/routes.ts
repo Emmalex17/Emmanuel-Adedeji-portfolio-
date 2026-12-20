@@ -4,6 +4,7 @@ export type PageId =
   | "home"
   | "work"
   | "case"
+  | "case-agri"
   | "case-erm"
   | "case-regverify"
   | "case-platform"
@@ -21,11 +22,16 @@ export type PageId =
   | "cv";
 
 export const ROUTES: Record<PageId, { path: string; title: string; nav: string | null }> = {
-  home: { path: "/", title: "Emmanuel Adedeji · Product leader, RegTech & AI", nav: null },
+  home: { path: "/", title: "Emmanuel Adedeji · Product leader, B2B SaaS & AI", nav: null },
   work: { path: "/work", title: "Work", nav: "work" },
   case: {
     path: "/work/regtech365",
     title: "RegTech365: from audit tool to compliance ecosystem",
+    nav: "work",
+  },
+  "case-agri": {
+    path: "/work/farmsagora-to-plateau-agric",
+    title: "FarmsAgora to Plateau Agric: an AgriTech lesson that paid off",
     nav: "work",
   },
   "case-erm": {

@@ -29,7 +29,7 @@ export default function Page() {
             <Link className="btn-link" style={{ justifySelf: "start" }} href={href("work")}>
               ← All work
             </Link>
-            <p className="eyebrow">Case study 02 · GRC · 2025 – 2026</p>
+            <p className="eyebrow">Case study 03 · GRC · 2025 – 2026</p>
             <h1 className="d-l" style={{ maxWidth: "900px" }}>
               Enterprise Risk Management: from spreadsheet to risk intelligence
             </h1>

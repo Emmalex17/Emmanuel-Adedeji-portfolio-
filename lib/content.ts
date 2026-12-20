@@ -64,55 +64,113 @@ export const CASES: Case[] = [
     t: "RegTech365: from audit tool to compliance ecosystem",
     s: "Growing one audit tool into five connected solutions: 300+ organisations, about ₦50m revenue by end of 2025, and onboarding cut from 44 to 10 minutes.",
     tags: ["RegTech", "Strategy", "Growth"],
-    f: "Strategy",
+    f: "Strategy RegTech Fintech",
     href: ROUTES["case"].path,
   },
   {
     i: "§ 02",
+    stamp: "Deployed",
+    t: "FarmsAgora to Plateau Agric: an AgriTech lesson that paid off",
+    s: "Our first AgriTech product didn't find its market. Its ideas became a state platform used to distribute fertiliser to 200,000+ farmers.",
+    tags: ["AgriTech", "Marketplace", "Government"],
+    f: "Strategy AgriTech Gov",
+    href: ROUTES["case-agri"].path,
+  },
+  {
+    i: "§ 03",
     stamp: "Shipped",
     t: "Enterprise Risk Management: from spreadsheet to risk intelligence",
     s: "Analytics showed only 1–3 of 50+ customers using it. Three versions later, it finds risks for customers and recommends controls.",
     tags: ["GRC", "Discovery", "AI"],
-    f: "Strategy AI",
+    f: "Strategy AI RegTech",
     href: ROUTES["case-erm"].path,
   },
   {
-    i: "§ 03",
+    i: "§ 04",
     stamp: "Deployed",
     t: "RegVerify: automated verification in 3–4 weeks",
     s: "PEP, sanctions, KYC/KYB and NIN checks, from customer signal to deployment in 3–4 weeks instead of about three months.",
-    tags: ["AML", "AI-enabled delivery"],
-    f: "AI Technical",
+    tags: ["AML", "Fintech", "AI-enabled delivery"],
+    f: "AI Technical RegTech Fintech",
     href: ROUTES["case-regverify"].path,
   },
   {
-    i: "§ 04",
+    i: "§ 05",
     stamp: "Shipped",
     t: "Rebuilding the platform: PHP to Next.js",
     s: "Making the case to leave a PHP monolith. The rebuilt application took about two weeks against a 3–4 month projection.",
     tags: ["Architecture", "Technical"],
-    f: "Technical",
+    f: "Technical RegTech",
     href: ROUTES["case-platform"].path,
   },
   {
-    i: "§ 05",
+    i: "§ 06",
     stamp: "Working demo",
     t: "Super Atlas and Remote Coder: building with AI",
     s: "A full-stack demo I built myself in Next.js and Supabase, and the AI development platform that turns PRDs and designs into code.",
     tags: ["AI", "Hands-on build"],
-    f: "AI Technical",
+    f: "AI Technical RegTech Gov",
     olive: true,
     href: ROUTES["case-ai"].path,
   },
   {
-    i: "§ 06",
+    i: "§ 07",
     stamp: "2025–2026",
     t: "Leading a remote product organisation",
     s: "About 40–45 people across four products, mostly remote from Abuja, including Plateau Agric for 200,000+ farmers.",
     tags: ["Leadership", "Remote"],
-    f: "Leadership",
+    f: "Leadership RegTech AgriTech Gov",
     olive: true,
     href: ROUTES["case-leadership"].path,
+  },
+];
+
+/* "Markets I've built for" on Home: market, then one line of proof */
+export const MARKETS: [string, string][] = [
+  ["RegTech & compliance", "RegTech365: five connected solutions used by 300+ organisations."],
+  [
+    "Fintech & banking",
+    "Verification, compliance and reporting for microfinance banks, fintechs and capital market firms.",
+  ],
+  [
+    "AgriTech & marketplaces",
+    "FarmsAgora: farmer loans, a marketplace and harvest-to-sale inventory.",
+  ],
+  [
+    "Government",
+    "Plateau Agric: fertiliser distribution to 200,000+ farmers for a state ministry.",
+  ],
+  [
+    "EdTech",
+    "RegLearn compliance training, and an adaptive learning product for secondary schools.",
+  ],
+  ["Consumer & mobile", "Storehaus: an offline-first web app I designed and built myself."],
+];
+
+/* Smaller work shown under the case studies on Work: side projects and products without a full case study.
+   link is optional; leave it out when there is nothing public to open. */
+export type Extra = {
+  k: string;
+  t: string;
+  s: string;
+  tags: string[];
+  link?: string;
+  linkLabel?: string;
+};
+export const EXTRAS: Extra[] = [
+  {
+    k: "Side project · Live",
+    t: "Storehaus",
+    s: "“Every naira, accounted for.” A web app that helps treasurers of church programmes, retreats and conferences record cash and item gifts, track money given out, and produce a final report. Offline-first, with WhatsApp receipts and PDF and Excel reports. I designed and built it myself with Claude Code, from idea to a working, tested app in 3–4 days, and piloted it with a first treasurer.",
+    tags: ["Consumer", "Mobile web (PWA)", "Built with AI"],
+    link: "https://storehaus-qol6.vercel.app/",
+    linkLabel: "Open Storehaus",
+  },
+  {
+    k: "EdTech · OPEX",
+    t: "OPEXA learning",
+    s: "An adaptive learning product for secondary-school students. It identifies each child's learning gaps against their age and stage, recommends what to work on, and adapts to how the child learns best. I shaped it from concept to prototype, and the build was underway.",
+    tags: ["EdTech", "Personalisation", "Prototype"],
   },
 ];
 /* Testimonials, shown as written apart from small typo fixes approved by the author.

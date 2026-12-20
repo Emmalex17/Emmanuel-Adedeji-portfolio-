@@ -2,20 +2,20 @@ import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { DESCRIPTION, SITE, shareImage } from "@/lib/site";
+import { DESCRIPTION, HOME_TITLE, SITE, shareImage } from "@/lib/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   title: {
-    default: "Emmanuel Adedeji · Product leader, RegTech & AI",
+    default: HOME_TITLE,
     template: "%s · Emmanuel Adedeji",
   },
   description: DESCRIPTION,
   openGraph: {
     type: "website",
     siteName: "Emmanuel Adedeji",
-    title: "Emmanuel Adedeji · Product leader, RegTech & AI",
+    title: HOME_TITLE,
     description: DESCRIPTION,
     images: [shareImage()],
   },

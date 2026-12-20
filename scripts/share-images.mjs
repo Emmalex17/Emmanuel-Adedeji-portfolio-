@@ -85,10 +85,10 @@ const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
         ? `<div class="og og-home">
              <img class="portrait" src="${info.portrait}">
              <div class="copy">
-               <div class="eyebrow-og">Product leader · RegTech &amp; AI</div>
+               <div class="eyebrow-og">Product leader · B2B SaaS &amp; AI</div>
                <h1>Emmanuel Adedeji</h1>
-               <p class="head">I turn regulation into products people <mark>actually adopt.</mark></p>
-               <div class="proof">Teams of 40+ · 300+ organisations · AI products</div>
+               <p class="head">I turn complex problems into products people <mark>actually adopt.</mark></p>
+               <div class="proof">RegTech · Fintech · AgriTech · Government · AI</div>
              </div>${domain}</div>`
         : `<div class="og og-page ${isPost ? "og-note" : ""}">
              <div class="copy">
